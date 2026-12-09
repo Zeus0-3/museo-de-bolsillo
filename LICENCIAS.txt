@@ -1,0 +1,6 @@
+Museo Virtual de Bolsillo - página de presentación
+(c) 2026. Todos los derechos reservados: textos, imágenes y diseño de esta página.
+
+Fuentes tipográficas (licencia SIL Open Font License 1.1, https://openfontlicense.org):
+- Cormorant Garamond - Christian Thalmann (Catharsis Fonts)
+- Source Sans 3 - Adobe

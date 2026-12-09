@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museo Virtual de Bolsillo</title>
+<meta name="description" content="Museo inmersivo que se recorre desde el navegador, el celular o un visor de realidad virtual de bajo costo.">
+<meta property="og:title" content="Museo Virtual de Bolsillo">
+<meta property="og:description" content="Ponte el visor. Entra a la historia.">
+<meta property="og:image" content="https://zeus0-3.github.io/museo-de-bolsillo/img/atrio.jpg">
+<meta name="theme-color" content="#1f1b16">
+<style>
+@font-face{font-family:Titulo;src:url(fuentes/CormorantGaramond-latin-variable.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/SourceSans3-latin-variable.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{
+  --marfil:#EDE6D5; --marfil2:#F6F1E6; --tinta:#2A2620; --gris:#5E5446;
+  --oro:#D6C49A; --oro-osc:#8C6D1F; --noche:#1f1b16;
+  --f-titulo:Titulo,Georgia,"Times New Roman",serif;
+  --f-texto:Texto,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--marfil);color:var(--tinta);font:400 1.08rem/1.6 var(--f-texto)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.envoltura{max-width:1080px;margin:0 auto;padding:0 1.4rem}
+
+/* Barra */
+.barra{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;
+  padding:.8rem 1.4rem;color:var(--marfil);transition:background .3s}
+.barra.solida{background:rgba(31,27,22,.92);backdrop-filter:blur(6px)}
+.marca{font:600 1.15rem var(--f-titulo);letter-spacing:.02em;text-decoration:none}
+.idioma{font:600 .85rem var(--f-texto);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+  background:transparent;color:var(--marfil);border:1px solid rgba(214,196,154,.7);border-radius:99px;padding:.35rem .9rem}
+.idioma:hover{background:rgba(214,196,154,.18)}
+
+/* Portada */
+.portada{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;color:var(--marfil);
+  background:var(--noche) url(img/atrio.jpg) center/cover no-repeat;overflow:hidden}
+.portada::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(20,17,13,.55) 0%,rgba(20,17,13,.45) 45%,rgba(20,17,13,.85) 100%)}
+.portada .envoltura{position:relative;padding-top:4rem;padding-bottom:3rem}
+.sobretitulo{font:600 .85rem var(--f-texto);letter-spacing:.28em;text-transform:uppercase;color:var(--oro)}
+h1{font:600 clamp(2.6rem,8vw,5.2rem)/1.02 var(--f-titulo);margin:.6rem 0 1.2rem;text-wrap:balance}
+.bajada{max-width:40rem;margin:0 auto 2rem;font-size:clamp(1.05rem,2.6vw,1.25rem);color:#F3EEE2}
+.botones{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.boton{display:inline-block;text-decoration:none;font:600 1rem var(--f-texto);padding:.85rem 1.5rem;border-radius:99px;transition:transform .15s,background .2s}
+.boton:hover{transform:translateY(-2px)}
+.boton.principal{background:var(--oro);color:var(--noche)}
+.boton.secundario{border:1px solid var(--oro);color:var(--marfil)}
+.flecha{position:absolute;bottom:1.2rem;left:50%;translate:-50% 0;color:var(--oro);font-size:1.6rem;animation:bota 2s infinite;text-decoration:none}
+@keyframes bota{50%{transform:translateY(6px)}}
+
+/* Secciones */
+section{padding:5rem 0}
+.etiqueta{font:600 .8rem var(--f-texto);letter-spacing:.26em;text-transform:uppercase;color:var(--oro-osc);margin:0 0 .6rem}
+h2{font:600 clamp(2rem,5vw,3rem)/1.1 var(--f-titulo);margin:0 0 2.2rem;text-wrap:balance}
+.claro{background:var(--marfil2)}
+
+.tarjetas{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tarjeta{background:#fff;border:1px solid #E2D8C3;border-radius:14px;padding:1.6rem 1.5rem;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.tarjeta .num{font:600 2rem/1 var(--f-titulo);color:var(--oro-osc)}
+.tarjeta h3{font:600 1.45rem/1.2 var(--f-titulo);margin:.6rem 0 .4rem}
+.tarjeta p{margin:0;color:var(--gris)}
+
+.galeria{display:grid;gap:1rem;grid-template-columns:repeat(6,1fr)}
+.galeria figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:#d9cfba}
+.galeria img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:transform .5s}
+.galeria figure:hover img{transform:scale(1.04)}
+.galeria figcaption{position:absolute;inset:auto 0 0 0;padding:1.4rem 1rem .8rem;color:var(--marfil);font-size:.95rem;
+  background:linear-gradient(transparent,rgba(20,17,13,.85))}
+.g1{grid-column:span 4}.g2{grid-column:span 2}.g3{grid-column:span 2}.g4{grid-column:span 4}
+.g1 img,.g4 img{aspect-ratio:16/9}
+.g2 img,.g3 img{aspect-ratio:auto}
+@media (max-width:720px){.galeria{grid-template-columns:1fr}.g1,.g2,.g3,.g4{grid-column:auto}.galeria img{aspect-ratio:4/3!important}}
+
+.mercados{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.mercado{border-top:2px solid var(--oro);padding-top:1rem}
+.mercado h3{font:600 1.35rem/1.2 var(--f-titulo);margin:0 0 .4rem}
+.mercado p{margin:0;color:var(--gris)}
+
+.equipo{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.persona{background:#fff;border:1px solid #E2D8C3;border-radius:14px;padding:1.4rem 1.5rem}
+.persona .nombre{font:600 1.5rem/1.2 var(--f-titulo);margin:0 0 .3rem}
+.persona .rol{margin:0;color:var(--oro-osc);font-weight:600}
+.pronto{color:var(--gris);font-style:italic}
+
+.contacto{background:var(--noche);color:var(--marfil);text-align:center}
+.contacto h2{color:var(--marfil)}
+.contacto .etiqueta{color:var(--oro)}
+.correos{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.6rem;justify-items:center}
+.correos a{color:var(--oro);font-size:1.15rem}
+.contacto p{max-width:36rem;margin:0 auto 1.6rem;color:#E9E2D2}
+
+footer{background:#15120e;color:#BDB29C;font-size:.9rem;padding:2rem 0;text-align:center}
+footer p{margin:.3rem 0}
+
+.aparece{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.aparece.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.aparece{opacity:1;transform:none;transition:none}.flecha{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="barra" id="barra">
+  <a class="marca" href="#inicio">Museo Virtual de Bolsillo</a>
+  <button class="idioma" id="idioma" type="button" aria-label="Change language">English</button>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <div class="envoltura">
+    <p class="sobretitulo">Museo Virtual de Bolsillo</p>
+    <h1 data-es="Ponte el visor.<br>Entra a la historia." data-en="Put on the headset.<br>Step into history.">Ponte el visor.<br>Entra a la historia.</h1>
+    <p class="bajada" data-es="Un museo inmersivo que se recorre desde el navegador, el celular o un visor de realidad virtual de bajo costo. Cuatro salas sobre la historia de la energía en México, con maquetas interactivas, narraciones y retos."
+       data-en="An immersive museum you can explore from a web browser, a phone or a low-cost virtual reality headset. Four galleries on the history of energy in Mexico, with interactive models, narrations and challenges.">Un museo inmersivo que se recorre desde el navegador, el celular o un visor de realidad virtual de bajo costo. Cuatro salas sobre la historia de la energía en México, con maquetas interactivas, narraciones y retos.</p>
+    <div class="botones">
+      <a class="boton principal" href="#contacto" data-es="Pide una demostración" data-en="Request a demo">Pide una demostración</a>
+      <a class="boton secundario" href="#galeria" data-es="Ver el museo" data-en="See the museum">Ver el museo</a>
+    </div>
+  </div>
+  <a class="flecha" href="#experiencia" aria-label="Bajar">⌄</a>
+</section>
+
+<section id="experiencia">
+  <div class="envoltura">
+    <p class="etiqueta aparece" data-es="La experiencia" data-en="The experience">La experiencia</p>
+    <h2 class="aparece" data-es="Un museo que cabe en tu bolsillo" data-en="A museum that fits in your pocket">Un museo que cabe en tu bolsillo</h2>
+    <div class="tarjetas">
+      <article class="tarjeta aparece">
+        <div class="num">01</div>
+        <h3 data-es="Desde cualquier lugar" data-en="From anywhere">Desde cualquier lugar</h3>
+        <p data-es="Se abre en el navegador o en el celular. No hay nada que instalar." data-en="It opens in a web browser or on a phone. Nothing to install.">Se abre en el navegador o en el celular. No hay nada que instalar.</p>
+      </article>
+      <article class="tarjeta aparece">
+        <div class="num">02</div>
+        <h3 data-es="Realidad virtual de bajo costo" data-en="Low-cost virtual reality">Realidad virtual de bajo costo</h3>
+        <p data-es="Con un visor sencillo y un celular, el recorrido se vuelve inmersivo." data-en="With a simple headset and a phone, the tour becomes immersive.">Con un visor sencillo y un celular, el recorrido se vuelve inmersivo.</p>
+      </article>
+      <article class="tarjeta aparece">
+        <div class="num">03</div>
+        <h3 data-es="Aprender jugando" data-en="Learning by exploring">Aprender jugando</h3>
+        <p data-es="Maquetas que se exploran pieza por pieza, narraciones y retos con puntos." data-en="Models you can explore piece by piece, narrations and point-based challenges.">Maquetas que se exploran pieza por pieza, narraciones y retos con puntos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="claro" id="galeria">
+  <div class="envoltura">
+    <p class="etiqueta aparece" data-es="Galería" data-en="Gallery">Galería</p>
+    <h2 class="aparece" data-es="Así se ve por dentro" data-en="A look inside">Así se ve por dentro</h2>
+    <div class="galeria">
+      <figure class="g1 aparece"><img src="img/atrio.jpg" alt="Atrio del museo con fuente y árboles" loading="lazy">
+        <figcaption data-es="El atrio, punto de partida del recorrido" data-en="The atrium, where the tour begins">El atrio, punto de partida del recorrido</figcaption></figure>
+      <figure class="g2 aparece"><img src="img/lupa.jpg" alt="Vista con la lupa sobre una torre solar" loading="lazy">
+        <figcaption data-es="La lupa: cada pieza, de cerca" data-en="The magnifier: every piece, up close">La lupa: cada pieza, de cerca</figcaption></figure>
+      <figure class="g3 aparece"><img src="img/heliostatos.jpg" alt="Maqueta de heliostatos en la Sala IV" loading="lazy">
+        <figcaption data-es="Sala IV: energías renovables" data-en="Gallery IV: renewable energy">Sala IV: energías renovables</figcaption></figure>
+      <figure class="g4 aparece"><img src="img/vr_pantalla_dividida.jpg" alt="Vista del museo en pantalla dividida para visor" loading="lazy">
+        <figcaption data-es="Modo visor: una imagen para cada ojo" data-en="Headset mode: one image for each eye">Modo visor: una imagen para cada ojo</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="ofrecemos">
+  <div class="envoltura">
+    <p class="etiqueta aparece" data-es="Qué ofrecemos" data-en="What we offer">Qué ofrecemos</p>
+    <h2 class="aparece" data-es="Experiencias a la medida" data-en="Tailored experiences">Experiencias a la medida</h2>
+    <div class="mercados">
+      <div class="mercado aparece"><h3 data-es="Escuelas y universidades" data-en="Schools and universities">Escuelas y universidades</h3>
+        <p data-es="Recorridos para clase y divulgación, en el aula o en casa." data-en="Tours for teaching and outreach, in the classroom or at home.">Recorridos para clase y divulgación, en el aula o en casa.</p></div>
+      <div class="mercado aparece"><h3 data-es="Museos y centros culturales" data-en="Museums and cultural centers">Museos y centros culturales</h3>
+        <p data-es="Versiones virtuales de sus exposiciones, abiertas a cualquier hora." data-en="Virtual versions of their exhibitions, open at any time.">Versiones virtuales de sus exposiciones, abiertas a cualquier hora.</p></div>
+      <div class="mercado aparece"><h3 data-es="Empresas e industria" data-en="Companies and industry">Empresas e industria</h3>
+        <p data-es="Recorridos virtuales de equipos e instalaciones para capacitación y difusión." data-en="Virtual tours of equipment and facilities for training and outreach.">Recorridos virtuales de equipos e instalaciones para capacitación y difusión.</p></div>
+      <div class="mercado aparece"><h3 data-es="Gobierno y turismo" data-en="Government and tourism">Gobierno y turismo</h3>
+        <p data-es="Patrimonio y sitios históricos al alcance de cualquier celular." data-en="Heritage and historic sites within reach of any phone.">Patrimonio y sitios históricos al alcance de cualquier celular.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="claro" id="proximamente">
+  <div class="envoltura">
+    <p class="etiqueta aparece" data-es="Próximamente" data-en="Coming soon">Próximamente</p>
+    <h2 class="aparece" data-es="Lo que viene" data-en="What's next">Lo que viene</h2>
+    <div class="tarjetas">
+      <article class="tarjeta aparece">
+        <h3 data-es="Recorrido en video" data-en="Video tour">Recorrido en video</h3>
+        <p class="pronto" data-es="Un paseo por la sala de energías renovables. Muy pronto." data-en="A walk through the renewable energy gallery. Coming soon.">Un paseo por la sala de energías renovables. Muy pronto.</p>
+      </article>
+      <article class="tarjeta aparece">
+        <h3 data-es="Demostraciones en vivo" data-en="Live demos">Demostraciones en vivo</h3>
+        <p class="pronto" data-es="Fechas y lugares para probar el visor. Muy pronto." data-en="Dates and places to try the headset. Coming soon.">Fechas y lugares para probar el visor. Muy pronto.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="equipo">
+  <div class="envoltura">
+    <p class="etiqueta aparece" data-es="Equipo" data-en="Team">Equipo</p>
+    <h2 class="aparece" data-es="Quiénes lo hacemos" data-en="Who we are">Quiénes lo hacemos</h2>
+    <div class="equipo" id="lista-equipo"></div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="envoltura">
+    <p class="etiqueta aparece" data-es="Contacto" data-en="Contact">Contacto</p>
+    <h2 class="aparece" data-es="¿Lo quieres en tu institución?" data-en="Want it for your institution?">¿Lo quieres en tu institución?</h2>
+    <p class="aparece" data-es="Escríbenos para agendar una demostración." data-en="Write to us to schedule a demo.">Escríbenos para agendar una demostración.</p>
+    <ul class="correos" id="lista-correos"></ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="envoltura">
+    <p data-es="Proyecto desarrollado en el Instituto de Energías Renovables (IER-UNAM)." data-en="Project developed at the Instituto de Energías Renovables (IER-UNAM).">Proyecto desarrollado en el Instituto de Energías Renovables (IER-UNAM).</p>
+    <p data-es="© 2026 Museo Virtual de Bolsillo. Todos los derechos reservados." data-en="© 2026 Museo Virtual de Bolsillo. All rights reserved.">© 2026 Museo Virtual de Bolsillo. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script src="datos.js"></script>
+<script>
+(function () {
+  var D = window.DATOS || { equipo: [], correos: [] };
+  var PRONTO = { es: "Muy pronto", en: "Coming soon" };
+  var idioma = "es";
+
+  function texto(el) {
+    var t = el.getAttribute("data-" + idioma);
+    if (t !== null) el.innerHTML = t;
+  }
+
+  function pintarDatos() {
+    var eq = document.getElementById("lista-equipo");
+    eq.innerHTML = "";
+    D.equipo.forEach(function (p) {
+      var art = document.createElement("article");
+      art.className = "persona";
+      var n = document.createElement("p");
+      n.className = "nombre" + (p.nombre ? "" : " pronto");
+      n.textContent = p.nombre || PRONTO[idioma];
+      var r = document.createElement("p");
+      r.className = "rol";
+      r.textContent = p.rol[idioma];
+      art.appendChild(n); art.appendChild(r);
+      eq.appendChild(art);
+    });
+    var co = document.getElementById("lista-correos");
+    co.innerHTML = "";
+    if (!D.correos.length) {
+      var li = document.createElement("li");
+      li.className = "pronto";
+      li.textContent = idioma === "es" ? "Los correos de contacto se publican muy pronto." : "Contact e-mails coming soon.";
+      co.appendChild(li);
+    }
+    D.correos.forEach(function (c) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "mailto:" + c.correo;
+      a.textContent = (c.nombre ? c.nombre + " · " : "") + c.correo;
+      li.appendChild(a); co.appendChild(li);
+    });
+  }
+
+  function ponerIdioma(nuevo) {
+    idioma = nuevo;
+    document.documentElement.lang = nuevo;
+    document.querySelectorAll("[data-es]").forEach(texto);
+    document.getElementById("idioma").textContent = nuevo === "es" ? "English" : "Español";
+    pintarDatos();
+    try { localStorage.setItem("mdb-idioma", nuevo); } catch (e) {}
+  }
+
+  document.getElementById("idioma").addEventListener("click", function () {
+    ponerIdioma(idioma === "es" ? "en" : "es");
+  });
+
+  var pedido = new URLSearchParams(location.search).get("lang");
+  var guardado = null;
+  try { guardado = localStorage.getItem("mdb-idioma"); } catch (e) {}
+  ponerIdioma(pedido === "en" || pedido === "es" ? pedido : (guardado || "es"));
+
+  // Barra sólida al bajar
+  var barra = document.getElementById("barra");
+  function revisarBarra() { barra.classList.toggle("solida", window.scrollY > 40); }
+  window.addEventListener("scroll", revisarBarra, { passive: true });
+  revisarBarra();
+
+  // Aparición suave al entrar en pantalla
+  var els = document.querySelectorAll(".aparece");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add("visible"); });
+  }
+})();
+</script>
+</body>
+</html>
